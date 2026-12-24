@@ -1,0 +1,47 @@
+<!--
+  ШАБЛОН НОВОГО ОСНОВНОГО ЭКРАНА · YourHMusician / Quiet Studio
+  Не подключён к приложению. Скопируйте <section> внутрь #phone в quiet-studio/index.html
+  ПЕРЕД <nav class="tabbar"> (или после него для оверлея).
+  Затем:
+  1) замените new-screen / Новый экран / new-* на свои идентификаторы;
+  2) добавьте 'new-screen' в TABS и в список видимых вкладок в app.js;
+  3) добавьте <button class="tab" data-go="new-screen"> в .tabbar;
+  4) опишите стили в styles.css по образцу new-screen.template.css;
+  5) обновите agent-kit/screens.json, capture.mjs и документацию.
+-->
+<section class="screen" data-screen="new-screen" aria-label="Новый экран">
+  <header class="topline">
+    <div class="brand" aria-label="YourHMusician">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-word">YourHMusician</span>
+    </div>
+    <!-- Аватар всегда открывает настройки; ничего дописывать в data-* не нужно -->
+    <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+  </header>
+
+  <div class="new-head">
+    <p class="eyebrow">Ваш раздел</p>
+    <h1 class="page-title">Новый экран</h1>
+    <p class="new-lead">Одно короткое предложение о пользе экрана для занятий.</p>
+  </div>
+
+  <!-- Пример содержательного блока. Используйте существующие поверхности/границы. -->
+  <article class="new-card">
+    <div class="new-card-top">
+      <span class="small-label">Заголовок блока</span>
+      <span class="duration"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>5 минут</span>
+    </div>
+    <h2 class="new-card-title">Короткий заголовок</h2>
+    <p class="new-card-text">Пояснение в одно-два коротких предложения без давления и обещаний.</p>
+    <button class="btn-main" type="button" data-go="home">Основное действие <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+  </article>
+
+  <!-- Пример списка, если нужен: .new-list > .new-row -->
+  <div class="new-list" aria-label="Список">
+    <button class="new-row" type="button" data-go="home">
+      <span class="new-row-icon sage" aria-hidden="true"><svg class="ic"><use href="#i-note"/></svg></span>
+      <span class="new-row-copy"><strong>Название строки</strong><span>Короткое пояснение</span></span>
+      <svg class="ic new-row-arrow" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+    </button>
+  </div>
+</section>

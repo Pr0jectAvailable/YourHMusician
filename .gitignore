@@ -1,0 +1,35 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Local and generated files
+/temp/
+*.log
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.cache/
+.gradle/
+.kotlin/
+build/
+captures/
+
+# Local secrets, signing keys and machine-specific configuration
+.env
+.env.*
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Reference audio and downloadable build artifacts are not source files
+/music/
+/artifacts/*.apk
+/artifacts/*.aab

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "product": "YourHMusician",
+    "interface": "Quiet Studio / Тихая студия",
+    "updated": "2026-12-22",
+    "canonicalCss": "../quiet-studio/styles.css",
+    "note": "JSON mirrors the CSS custom properties and recurring values. If CSS changes, update this file too."
+  },
+  "brand": {
+    "name": "YourHMusician",
+    "wordmarkFont": "Manrope",
+    "wordmarkWeight": 800,
+    "logo": {
+      "type": "split circle with centre dot",
+      "diameterPx": 29,
+      "left": "#2A2420",
+      "right": "#AE6A4E",
+      "dot": "#F3EEE5"
+    }
+  },
+  "colors": {
+    "bg": "#F3EEE5",
+    "surface": "#FCFAF5",
+    "surface2": "#F7F1E8",
+    "ink": "#2A2420",
+    "ink2": "#544A41",
+    "muted": "#817569",
+    "line": "rgba(45,35,25,.11)",
+    "lineStrong": "rgba(45,35,25,.18)",
+    "clay": "#AE6A4E",
+    "clayDark": "#97563C",
+    "claySoft": "#F0E2D8",
+    "olive": "#5B705D",
+    "oliveDark": "#405644",
+    "oliveSoft": "#E8EDE1",
+    "sage": "#EEF1E8",
+    "sand": "#EEE4D4",
+    "track": "#E9E1D5"
+  },
+  "colorRoles": {
+    "primaryAction": "clayDark",
+    "primaryActionHover": "#874B34",
+    "currentStep": "clayDark",
+    "completedOrSuccess": "oliveDark on oliveSoft",
+    "inTune": "oliveDark on oliveSoft",
+    "bodyText": "ink",
+    "secondaryText": "ink2",
+    "captions": "muted",
+    "surface": "surface on bg"
+  },
+  "forbiddenVisuals": [
+    "neon or saturated accent colors beyond the defined clay/olive tokens",
+    "multicolor gradients or decorative glows",
+    "gold coins, sparks, fire, confetti in the app UI",
+    "illustrated guitars or decorative hero artwork",
+    "dark theme"
+  ],
+  "typography": {
+    "families": {
+      "display": "\"Literata\", Georgia, serif",
+      "ui": "\"Manrope\", \"Segoe UI\", Arial, sans-serif"
+    },
+    "fontFaces": {
+      "Literata": ["assets/fonts/literata-cyrillic-wght-normal.woff2", "assets/fonts/literata-latin-wght-normal.woff2"],
+      "Manrope": ["assets/fonts/manrope-cyrillic-wght-normal.woff2", "assets/fonts/manrope-latin-wght-normal.woff2"]
+    },
+    "roles": {
+      "brandWord": {"family": "Manrope", "weight": 800, "sizePx": 17, "spacing": "-0.04em"},
+      "pageTitle": {"family": "Literata", "weight": 480, "sizePx": 32, "lineHeight": 1.12, "spacing": "-0.022em"},
+      "drawerTitle": {"family": "Literata", "weight": 480, "sizePx": 29},
+      "cardTitle": {"family": "Literata", "weight": 490, "sizePx": 26},
+      "songTitle": {"family": "Literata", "weight": 520, "sizePx": 22},
+      "eyebrow": {"family": "Manrope", "weight": 700, "sizePx": 11},
+      "body": {"family": "Manrope", "weight": 550, "sizePx": 12.5},
+      "button": {"family": "Manrope", "weight": 750, "sizePx": 13.5},
+      "caption": {"family": "Manrope", "weight": 600, "sizePx": 10.2},
+      "chordBigPortrait": {"family": "Literata", "weight": 500, "sizePx": 59},
+      "chordBigLandscape": {"family": "Literata", "weight": 500, "sizePx": 52}
+    }
+  },
+  "layout": {
+    "referencePortraitPx": [390, 844],
+    "referenceLandscapePx": [844, 390],
+    "statusBarHeightPx": 48,
+    "screenPaddingPortraitPx": [55, 22, 104, 22],
+    "tabbarHeightPortraitPx": 88,
+    "tabbarCount": 5,
+    "tabbarIconBoxPx": [49, 29],
+    "landscapeRailWidthPx": 76,
+    "landscapeTabbarPaddingPx": [13, 6, 8, 6],
+    "landscapeTabbarGapPx": 5,
+    "homeIndicatorPx": [132, 5],
+    "settingsSheet": {
+      "portrait": {"position": "bottom sheet", "radiusTopPx": 28, "paddingPx": [19, 20, 34, 20]},
+      "landscape": {"position": "right drawer", "widthPx": 330, "radiusLeftPx": 24, "paddingPx": [15, 16, 16, 16]}
+    }
+  },
+  "radiiPx": {
+    "chip": 100,
+    "buttonPrimary": 15,
+    "buttonRound": "50%",
+    "taskRow": 16,
+    "card": 24,
+    "largeCard": 22,
+    "toastOrCoach": 18,
+    "settingsList": 20,
+    "settingsSheetTopPortrait": 28
+  },
+  "shadows": {
+    "card": "0 12px 24px -24px rgba(58,39,24,.34)",
+    "todayCard": "0 14px 26px -24px rgba(58,39,24,.42)",
+    "primaryButton": "0 10px 18px -14px rgba(115,62,39,.55)",
+    "phonePreview": "0 32px 70px -30px rgba(43,30,20,.34)"
+  },
+  "spacingCommonPx": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24, 26, 28, 30, 32, 34],
+  "controls": {
+    "btnMainHeightPx": 51,
+    "btnMainRadiusPx": 15,
+    "roundButtonPx": 40,
+    "focusTransportPlayPx": {"portrait": 68, "landscape": 64},
+    "iconStroke": {"default": 1.8, "bold": 2, "thin": 1.75},
+    "focusTopHeightPx": {"portrait": 40, "landscape": 36},
+    "settingsSwitchPx": {"portrait": [40, 24], "landscape": [37, 22]}
+  },
+  "motion": {
+    "screenFadeMs": 200,
+    "sheetEnterMs": 240,
+    "sheetEasing": "cubic-bezier(.2,.8,.3,1)",
+    "tokenBeatMs": 860,
+    "eqBeatMs": 640,
+    "reducedMotion": "prefers-reduced-motion: reduce collapses animations/transitions"
+  },
+  "orientation": {
+    "classOnPhone": "landscape",
+    "autoCondition": "window.innerWidth > window.innerHeight && window.innerHeight <= 520 && window.innerWidth >= 600",
+    "forceQuery": "?orientation=landscape",
+    "defaultAutoRotate": true,
+    "settingToggle": "data-toggle=\"rotate\""
+  }
+}

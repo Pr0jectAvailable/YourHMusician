@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YourHMusician — Тихая студия · интерактивный прототип</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.7 10.8 12 3.9l8.3 6.9"/><path d="M5.6 9.4v9.3a1.3 1.3 0 0 0 1.3 1.3h3.3v-5.4h3.6V20h3.3a1.3 1.3 0 0 0 1.3-1.3V9.4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9.2 17.4V5.8l10-2.1v11.7"/><circle cx="6.5" cy="17.7" r="2.8"/><circle cx="16.4" cy="15.6" r="2.8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11.2"/><path d="M12 20V4.8"/><path d="M19 20v-6.3"/><path d="M3.5 20h17"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><path d="m12 12 4.2-4.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 3.7v1.4M20.3 12h-1.4M12 20.3v-1.4M3.7 12h1.4" stroke-width="1.7"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13.3 5.8 6.2 6.2-6.2 6.2"/></symbol>
+    <symbol id="i-chevron-l" viewBox="0 0 24 24"><path d="m14.5 5.3-6.7 6.7 6.7 6.7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.8 4.9c0-.8.9-1.3 1.6-.9l10.2 6.4c.7.4.7 1.5 0 1.9l-10.2 6.4c-.7.4-1.6-.1-1.6-.9V4.9Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.4" y="4.8" width="3.9" height="14.4" rx="1.3"/><rect x="13.7" y="4.8" width="3.9" height="14.4" rx="1.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.5"/><path d="m15.6 15.6 4.7 4.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.1l3.2 1.9"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.7" y="3.3" width="6.6" height="11.2" rx="3.3"/><path d="M5.7 11.3v.7a6.3 6.3 0 0 0 12.6 0v-.7"/><path d="M12 18.4v2.4"/><path d="M8.8 20.8h6.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.7 4.4 4.4L19.2 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19.5 4.5C11.2 4.4 5.2 8 5 14.2c0 2.1 1 4.1 2.9 5.2 4.9 2.5 10.9-1.5 11.6-14.9Z"/><path d="M5.3 19.2c2.6-4.8 6.2-7.7 10.7-10.2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 15.8 9.3 10l4 3.2L20 5.6"/><path d="M15.2 5.6H20v4.8"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M19.5 9.2A8 8 0 0 0 6 6.4L4.2 8.2"/><path d="M4.2 4.5v3.7h3.7"/><path d="M4.5 14.8A8 8 0 0 0 18 17.6l1.8-1.8"/><path d="M19.8 19.5v-3.7h-3.7"/></symbol>
+    <symbol id="i-metro" viewBox="0 0 24 24"><path d="M9.2 3.7h5.6l4.1 16.6H5.1L9.2 3.7Z"/><path d="M8 14.8h8"/><path d="m12 15.6 4.8-8.1"/><circle cx="16.8" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-lessons" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16" rx="3"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.3a6 6 0 0 1 12 0c0 4.8 2 5.9 2 5.9H4s2-1.1 2-5.9Z"/><path d="M10 19a2.1 2.1 0 0 0 4 0"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4.4 12a7.6 7.6 0 0 1 13-5.3l2 1.9"/><path d="M19.8 4.4v4.5h-4.5"/><path d="M19.6 12a7.6 7.6 0 0 1-13 5.3l-2-1.9"/><path d="M4.2 19.6v-4.5h4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><path d="M12 7.6v.25"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.7" rx="2.8"/><path d="M8 3.6v4M16 3.6v4M4 10h16"/></symbol>
+  </defs>
+</svg>
+
+<div class="phone" id="phone">
+  <div class="status" aria-hidden="true">
+    <span class="status-time">19:40</span>
+    <div class="status-icons">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="7.5" width="3" height="4.5" rx="1"/><rect x="4.7" y="5.6" width="3" height="6.4" rx="1"/><rect x="9.4" y="3.4" width="3" height="8.6" rx="1"/><rect x="14.1" y="1.2" width="3" height="10.8" rx="1"/></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.2 4.3a11 11 0 0 1 14.6 0"/><path d="M4 7.2a6.9 6.9 0 0 1 9 0"/><circle cx="8.5" cy="10.1" r="1.1" fill="currentColor" stroke="none"/></svg>
+      <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".7" y=".7" width="22.6" height="11.6" rx="3.6" stroke="currentColor" stroke-opacity=".46" stroke-width="1.2"/><rect x="2.5" y="2.5" width="17.2" height="8" rx="2" fill="currentColor"/><path d="M25 4.6v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".52"/></svg>
+    </div>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <section class="screen" data-screen="home" aria-label="Сегодня">
+    <header class="topline">
+      <div class="brand" aria-label="YourHMusician"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">YourHMusician</span></div>
+      <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+    </header>
+    <div class="home-head">
+      <p class="eyebrow">Добрый вечер, Аня</p>
+      <h1 class="page-title">План на сегодня</h1>
+    </div>
+
+    <article class="today-card">
+      <div class="today-top"><span class="small-label">Основное занятие</span><span class="duration"><svg class="ic"><use href="#i-clock"/></svg>8 минут</span></div>
+      <h2 class="today-title">Перебор: бас и три пальца</h2>
+      <p class="today-desc">Повторите шаг и попробуйте сменить аккорд с Am на C без остановки.</p>
+      <div class="steps-row"><div class="steps-bar" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i></div><span>Шаг 3 из 5</span></div>
+      <button class="btn-main" data-go="lesson">Продолжить занятие <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+    </article>
+
+    <div class="section-head-small"><h3>После занятия</h3><span>Ваш план</span></div>
+    <div class="task-list">
+      <button class="task" data-go="song">
+        <span class="task-icon sage"><svg class="ic"><use href="#i-note"/></svg></span>
+        <span class="task-copy"><strong>Закрепить на песне</strong><span>«У костра» · перебор · 3:10</span></span>
+        <span class="task-go"><svg class="ic"><use href="#i-arrow-r"/></svg></span>
+      </button>
+      <div class="task upcoming">
+        <span class="task-icon sand"><svg class="ic"><use href="#i-metro"/></svg></span>
+        <span class="task-copy"><strong>Мягкий бой «шестёрка»</strong><span>Следующий урок · 8 минут</span></span>
+        <span class="task-note">Далее</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LESSONS ================= -->
+  <section class="screen" data-screen="lessons" aria-label="Занятия">
+    <header class="topline">
+      <div class="brand" aria-label="YourHMusician"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">YourHMusician</span></div>
+      <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+    </header>
+    <div class="lessons-head">
+      <p class="eyebrow">Ваш курс</p>
+      <h1 class="page-title">Занятия</h1>
+    </div>
+
+    <article class="course-card">
+      <div class="course-top"><div class="course-name"><span>Курс</span><strong>Акустика с нуля</strong></div><span class="course-count">2 из 5</span></div>
+      <div class="course-bar" aria-hidden="true"><i></i></div>
+    </article>
+
+    <div class="lesson-list" aria-label="Занятия курса">
+      <button class="lesson-item done" data-go="lesson">
+        <span class="lesson-step"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="lesson-copy"><strong>Посадка и первая нота</strong><span>6 минут</span></span>
+        <span class="lesson-state">Пройдено</span>
+      </button>
+      <button class="lesson-item done" data-go="lesson">
+        <span class="lesson-step"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="lesson-copy"><strong>Чистые открытые аккорды</strong><span>8 минут</span></span>
+        <span class="lesson-state">Пройдено</span>
+      </button>
+      <button class="lesson-item current" data-go="lesson" aria-current="step">
+        <span class="lesson-step">03</span>
+        <span class="lesson-copy"><strong>Перебор: бас и три пальца</strong><span>8 минут · Шаг 3 из 5</span></span>
+        <span class="lesson-go"><svg class="ic"><use href="#i-arrow-r"/></svg></span>
+      </button>
+      <button class="lesson-item upcoming" data-go="lesson">
+        <span class="lesson-step">04</span>
+        <span class="lesson-copy"><strong>Мягкий бой «шестёрка»</strong><span>8 минут</span></span>
+        <span class="lesson-state">Далее</span>
+      </button>
+      <button class="lesson-item upcoming" data-go="lesson">
+        <span class="lesson-step">05</span>
+        <span class="lesson-copy"><strong>Песня «У костра»</strong><span>10 минут</span></span>
+        <span class="lesson-state">Далее</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SONGS ================= -->
+  <section class="screen" data-screen="songs" aria-label="Песни">
+    <header class="topline">
+      <div class="brand" aria-label="YourHMusician"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">YourHMusician</span></div>
+      <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+    </header>
+    <div class="lib-head">
+      <div><p class="eyebrow">Библиотека</p><h1 class="page-title">Песни</h1></div>
+      <p class="lib-note">Для вашего уровня</p>
+    </div>
+    <div class="search" role="search"><svg class="ic"><use href="#i-search"/></svg><span>Название, исполнитель или аккорд</span></div>
+    <div class="chips" aria-label="Фильтры">
+      <button class="chip active">Для вас</button>
+      <button class="chip">Без баррэ</button>
+      <button class="chip">Перебор</button>
+      <button class="chip">Бой</button>
+      <button class="chip">Новинки</button>
+    </div>
+
+    <article class="pick-card">
+      <div class="pick-cover" aria-hidden="true">
+        <svg viewBox="0 0 78 78"><defs><linearGradient id="pSky" x1="0" y1="0" x2="0" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#E8D8C0"/><stop offset=".52" stop-color="#D7B79D"/><stop offset="1" stop-color="#C88F7B"/></linearGradient><linearGradient id="pHill" x1="0" y1="45" x2="0" y2="78" gradientUnits="userSpaceOnUse"><stop stop-color="#7B8D7B"/><stop offset="1" stop-color="#435A4C"/></linearGradient></defs><rect width="78" height="78" fill="url(#pSky)"/><circle cx="43" cy="36" r="19" fill="#F6E7C5"/><circle cx="43" cy="36" r="23.5" fill="none" stroke="#F6E7C5" stroke-opacity=".34"/><path d="M0 55c15-9 28-11 41-6 14 6 25 4 37-3v32H0V55Z" fill="#A06D62" opacity=".78"/><path d="M0 63c14-6 29-6 43 1 12 6 24 6 35 1v13H0V63Z" fill="url(#pHill)"/><g stroke="#F7ECD8" stroke-opacity=".33" stroke-width=".7"><path d="M-3 14h84"/><path d="M-3 21h84"/><path d="M-3 28h84"/></g></svg>
+      </div>
+      <div class="pick-copy">
+        <span class="pick-label">Подходит вашему уровню</span>
+        <h2>Тихий вечер</h2>
+        <p class="pick-meta">Перебор · 3 аккорда · 3:10</p>
+      </div>
+      <button class="pick-play" data-go="song" aria-label="Начать песню «Тихий вечер»"><svg class="ic"><use href="#i-play"/></svg></button>
+    </article>
+
+    <div class="list-head"><strong>Все песни</strong><span>Сначала лёгкие</span></div>
+    <div class="song-list">
+      <button class="song-row" data-go="song">
+        <span class="cover" aria-hidden="true"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#52695C"/><circle cx="34" cy="17" r="10" fill="#E8D8B4" opacity=".94"/><path d="M0 34c12-7 21 2 32-3 8-4 14-5 20-2v23H0V34Z" fill="#374F45"/><path d="M0 42c14-5 25 3 37 0 6-2 10-2 15-1v11H0V42Z" fill="#2B4038"/><g fill="#F2E6CA" opacity=".72"><circle cx="12" cy="12" r=".9"/><circle cx="21" cy="21" r=".65"/><circle cx="45" cy="27" r=".7"/></g></svg></span>
+        <span class="song-copy"><strong>У костра</strong><span>Перебор · Am · C · G · 3:10</span></span>
+        <span class="song-side"><span class="diff" aria-label="Сложность: легко"><i class="on"></i><i class="on"></i><i></i></span><span class="song-arrow"><svg class="ic"><use href="#i-play"/></svg></span></span>
+      </button>
+      <button class="song-row" data-go="lesson">
+        <span class="cover" aria-hidden="true"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#E5D2C1"/><path d="M26 9c9 11.5 15 19 15 25a15 15 0 0 1-30 0c0-6 6-13.5 15-25Z" fill="#AD735C"/><path d="M26 22c4.5 6 8 10.2 8 13.5a8 8 0 0 1-16 0c0-3.3 3.5-7.5 8-13.5Z" fill="#EBD9C9"/><circle cx="26" cy="38" r="3.2" fill="#D6B184"/></svg></span>
+        <span class="song-copy"><strong>Первый снег</strong><span>Бой «четвёрка» · C · G · Am · F · 2:48</span></span>
+        <span class="song-side"><span class="diff" aria-label="Сложность: средне"><i class="on"></i><i></i><i></i></span><span class="song-arrow"><svg class="ic"><use href="#i-play"/></svg></span></span>
+      </button>
+      <button class="song-row" data-go="lesson">
+        <span class="cover" aria-hidden="true"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#4A4641"/><circle cx="36" cy="18" r="10.5" fill="#DCCBAA"/><circle cx="40.5" cy="15.5" r="9.6" fill="#4A4641"/><path d="M0 38c11-8 22-9 32-3 8 5 14 5 20 2v15H0V38Z" fill="#2E2A27"/><g stroke="#D7C19F" stroke-opacity=".52" stroke-width="1" stroke-linecap="round"><path d="M8 31c7-3 13-3 19 0"/><path d="M34 38c5-2 10-2 15 0"/></g><g fill="#D9C6A9"><circle cx="17" cy="17" r="1"/><circle cx="26" cy="12" r=".7"/></g></svg></span>
+        <span class="song-copy"><strong>Дорога домой</strong><span>Перебор · Em · C · G · D · 3:40</span></span>
+        <span class="song-side"><span class="diff" aria-label="Сложность: легко"><i class="on"></i><i class="on"></i><i></i></span><span class="song-arrow"><svg class="ic"><use href="#i-play"/></svg></span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TRAINING · FOCUS MODE ================= -->
+  <section class="screen lesson-screen focus-screen" data-screen="lesson" aria-label="Тренировка: перебор">
+    <div class="focus-top">
+      <button class="focus-btn" data-go="home" aria-label="Вернуться на главную"><svg class="ic"><use href="#i-chevron-l"/></svg></button>
+      <div class="focus-meta"><span>Тренировка</span><i></i><span>Шаг 3 из 5</span></div>
+      <button class="focus-btn" data-go="result" aria-label="Завершить и посмотреть результат"><svg class="ic"><use href="#i-check"/></svg></button>
+    </div>
+    <div class="focus-progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i></div>
+
+    <div class="focus-sheet">
+      <div class="focus-chord-group">
+        <div class="focus-chord">
+          <span class="mini-label"><i></i>Сейчас</span>
+          <div class="chord-big" id="lessonChord">Am</div>
+          <div class="chord-name-ru" id="lessonChordRu">ля минор</div>
+        </div>
+        <div class="chord-diagram" id="lessonDiagram" aria-label="Аппликатура Am"></div>
+      </div>
+      <div class="focus-pattern">
+        <div class="focus-pattern-head"><span>Перебор p–i–m–a</span><div class="finger-key" aria-label="p — большой, i — указательный, m — средний, a — безымянный"><span class="key-item"><b>p</b>большой</span><span class="key-item"><b>i</b>указательный</span><span class="key-item"><b>m</b>средний</span><span class="key-item"><b>a</b>безымянный</span></div></div>
+        <div class="picking" id="picking" aria-label="Последовательность перебора p-i-m-a на аккордах Am и C"><div class="pick-track"><div class="pick-bars" aria-hidden="true"><div class="pick-bar-label am">Am</div><div class="pick-bar-label c">C</div></div><div class="beat-grid" aria-hidden="true"><div class="beat-bar"></div><div class="beat-bar"></div></div><div class="playhead" id="playhead"></div></div></div>
+      </div>
+    </div>
+
+    <div class="focus-bottom">
+      <div class="focus-feedback" aria-live="polite"><span class="feedback-dot"></span><svg class="ic"><use href="#i-mic"/></svg><strong id="coachTitle">Слышу чисто</strong><span id="coachText">Средний — по второй. Пусть звучит.</span></div>
+      <div class="focus-transport">
+        <div class="tempo-ctl" aria-label="Темп"><button id="tempoDown" aria-label="Уменьшить темп">−</button><div class="tempo-read"><b id="tempoValue">70 BPM</b><span>ТЕМП</span></div><button id="tempoUp" aria-label="Увеличить темп">+</button></div>
+        <button class="play-main" id="playBtn" aria-label="Запустить демонстрацию"><svg class="ic" id="playIcon"><use href="#i-play"/></svg></button>
+        <button class="metro-btn on" id="metroBtn" aria-label="Метроном" aria-pressed="true"><svg class="ic"><use href="#i-metro"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SONG · FOCUS MODE ================= -->
+  <section class="screen song-screen focus-screen" data-screen="song" aria-label="У костра — игра по песне">
+    <div class="focus-top">
+      <button class="focus-btn" data-go="songs" aria-label="Вернуться к песням"><svg class="ic"><use href="#i-chevron-l"/></svg></button>
+      <div class="focus-meta song-meta"><strong>У костра</strong><i></i><span>Северный ветер</span></div>
+      <button class="focus-btn" data-go="songs" aria-label="Закончить песню"><svg class="ic"><use href="#i-check"/></svg></button>
+    </div>
+    <div class="song-road" id="songRoad" aria-label="Аккорды песни: Am, C, G, Am"><span class="song-chord current" data-chord="Am">Am</span><span class="song-chord" data-chord="C">C</span><span class="song-chord" data-chord="G">G</span><span class="song-chord" data-chord="Am">Am</span></div>
+
+    <div class="focus-sheet">
+      <div class="focus-chord-group">
+        <div class="focus-chord">
+          <span class="mini-label"><i></i>Сейчас</span>
+          <div class="chord-big" id="songChord">Am</div>
+          <div class="chord-name-ru" id="songChordRu">ля минор</div>
+        </div>
+        <div class="chord-diagram" id="songDiagram" aria-label="Аппликатура Am"></div>
+      </div>
+      <div class="focus-pattern">
+        <div class="focus-pattern-head"><span>Перебор p–i–m–a</span><div class="finger-key" aria-label="p — большой, i — указательный, m — средний, a — безымянный"><span class="key-item"><b>p</b>большой</span><span class="key-item"><b>i</b>указательный</span><span class="key-item"><b>m</b>средний</span><span class="key-item"><b>a</b>безымянный</span></div></div>
+        <div class="picking" id="songPicking" aria-label="Перебор p-i-m-a по аккордам Am, C, G, Am"><div class="pick-track song-track"><div class="beat-grid" aria-hidden="true"><div class="beat-bar"></div></div><div class="playhead" id="songPlayhead"></div></div></div>
+      </div>
+    </div>
+
+    <div class="focus-bottom">
+      <div class="focus-feedback song-feedback" aria-live="polite"><span class="feedback-dot"></span><svg class="ic"><use href="#i-mic"/></svg><strong id="songFeedback">Слышу ритм</strong></div>
+      <div class="focus-transport">
+        <div class="tempo-ctl" aria-label="Темп"><button id="songTempoDown" aria-label="Уменьшить темп">−</button><div class="tempo-read"><b id="songTempo">76 BPM</b><span>ТЕМП</span></div><button id="songTempoUp" aria-label="Увеличить темп">+</button></div>
+        <button class="play-main" id="songPlayBtn" aria-label="Запустить демонстрацию песни"><svg class="ic" id="songPlayIcon"><use href="#i-play"/></svg></button>
+        <button class="metro-btn on" id="songMetroBtn" aria-label="Метроном" aria-pressed="true"><svg class="ic"><use href="#i-metro"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="screen result-screen" data-screen="result" aria-label="Результат занятия">
+    <div class="res-top">
+      <button class="round-btn" data-go="home" aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button>
+      <span class="res-label">Итог занятия</span>
+      <span style="width:40px;height:40px" aria-hidden="true"></span>
+    </div>
+    <div class="res-head">
+      <p class="eyebrow">Шаг 3 из 5 пройден</p>
+      <h1>Перебор стал ровнее.</h1>
+      <p>Микрофон услышал все ноты. Ниже — точность и один совет для следующего занятия.</p>
+    </div>
+
+    <div class="res-card">
+      <div class="accuracy-row">
+        <div class="ring-wrap" aria-label="Точность 88 процентов">
+          <svg viewBox="0 0 118 118" aria-hidden="true">
+            <circle cx="59" cy="59" r="49" fill="none" stroke="#EDE3D6" stroke-width="8"/>
+            <circle cx="59" cy="59" r="49" fill="none" stroke="#AE6A4E" stroke-width="8" stroke-linecap="round" stroke-dasharray="307.876" stroke-dashoffset="36.945"/>
+          </svg>
+          <div class="ring-center"><b>88<sup>%</sup></b><span>Точность</span></div>
+        </div>
+        <div class="metrics">
+          <div class="metric-row"><div class="metric-top"><span>Ритм</span><b>92%</b></div><div class="metric-bar"><i style="--w:92%;--c:#AE6A4E"></i></div></div>
+          <div class="metric-row"><div class="metric-top"><span>Чистота звука</span><b>84%</b></div><div class="metric-bar"><i style="--w:84%;--c:#6C826C"></i></div></div>
+          <div class="metric-row"><div class="metric-top"><span>Ровность перебора</span><b>89%</b></div><div class="metric-bar"><i style="--w:89%;--c:#A5937C"></i></div></div>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico"><svg class="ic"><use href="#i-leaf"/></svg></div>
+        <div class="tip-copy"><strong>Совет наставника</strong><p>На переходе <b>Am → C</b> бас звучал тише. Проведите большим пальцем по струне чуть увереннее — звук станет плотнее.</p></div>
+      </div>
+    </div>
+
+    <div class="result-meta"><svg class="ic"><use href="#i-clock"/></svg><span><b>8 минут</b> практики · 5 дней подряд</span></div>
+
+    <div class="res-actions">
+      <button class="btn-main" data-go="home">Продолжить обучение <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+      <button class="btn-ghost" data-go="lesson"><svg class="ic"><use href="#i-repeat"/></svg>Повторить занятие</button>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS ================= -->
+  <section class="screen" data-screen="progress" aria-label="Прогресс">
+    <header class="topline">
+      <div class="brand" aria-label="YourHMusician"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">YourHMusician</span></div>
+      <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+    </header>
+    <div class="prog-head">
+      <p class="eyebrow">Ваша практика</p>
+      <h1 class="page-title">Прогресс</h1>
+      <p class="prog-sub">Смотрите на регулярность, а не на рекорды.</p>
+    </div>
+
+    <article class="week-card">
+      <div class="week-top"><div><p class="week-kicker">На этой неделе</p><h2>54 минуты</h2></div><span class="week-delta"><svg class="ic"><use href="#i-trend"/></svg>+12%</span></div>
+      <div class="week-goal"><div class="goal-bar" aria-hidden="true"><i></i></div><span>Цель <b>60 мин</b> · осталось 6</span></div>
+      <div class="bars" aria-label="Минуты практики по дням недели: понедельник 6, вторник 0, среда 9, четверг 12, пятница 0, суббота 8, воскресенье 19">
+        <div class="bar-col"><span class="bar-val"></span><span class="bar filled" style="height:9px"></span><span class="bar-day">Пн</span></div>
+        <div class="bar-col"><span class="bar-val"></span><span class="bar" style="height:4px"></span><span class="bar-day">Вт</span></div>
+        <div class="bar-col"><span class="bar-val"></span><span class="bar filled" style="height:20px"></span><span class="bar-day">Ср</span></div>
+        <div class="bar-col"><span class="bar-val"></span><span class="bar filled" style="height:29px"></span><span class="bar-day">Чт</span></div>
+        <div class="bar-col"><span class="bar-val"></span><span class="bar" style="height:4px"></span><span class="bar-day">Пт</span></div>
+        <div class="bar-col"><span class="bar-val"></span><span class="bar filled" style="height:18px"></span><span class="bar-day">Сб</span></div>
+        <div class="bar-col is-today"><span class="bar-val">19 мин</span><span class="bar today" style="height:52px"></span><span class="bar-day">Вс</span></div>
+      </div>
+    </article>
+
+    <div class="head-small"><h3>Навыки</h3><span>За 30 дней</span></div>
+    <div class="skills-card">
+      <div class="skill"><span class="skill-name">Перебор</span><div class="skill-track"><i style="--w:52%"></i></div><span class="skill-val">52%</span></div>
+      <div class="skill"><span class="skill-name">Бой</span><div class="skill-track"><i style="--w:68%"></i></div><span class="skill-val">68%</span></div>
+      <div class="skill"><span class="skill-name">Аккорды</span><div class="skill-track"><i style="--w:74%"></i></div><span class="skill-val">74%</span></div>
+      <div class="skill"><span class="skill-name">Чистота звука</span><div class="skill-track"><i style="--w:61%"></i></div><span class="skill-val">61%</span></div>
+    </div>
+  </section>
+
+  <!-- ================= TUNER ================= -->
+  <section class="screen" data-screen="tuner" aria-label="Тюнер">
+    <header class="topline">
+      <div class="brand" aria-label="YourHMusician"><span class="brand-mark" aria-hidden="true"></span><span class="brand-word">YourHMusician</span></div>
+      <button class="avatar" type="button" aria-label="Открыть настройки">А</button>
+    </header>
+    <div class="tuner-head">
+      <p class="eyebrow">Тюнер · стандартный строй</p>
+      <h1 class="page-title">Настройка гитары</h1>
+    </div>
+
+    <div class="tuner-card">
+      <span class="listening-pill"><i></i>Слушаю</span>
+      <div class="note-orb"><div class="note-letter" id="tunerLetter">G</div><div class="note-name" id="tunerName">соль · 3-я струна</div></div>
+      <div class="tuner-gauge"><svg viewBox="0 0 250 57" id="tunerScale" aria-hidden="true"></svg></div>
+      <div class="tuner-verdict" id="tunerVerdict"><i></i><span id="tunerVerdictText">Точно в ноте</span></div>
+      <p class="tuner-freq" id="tunerFreq">G3 · 196,00 Гц</p>
+    </div>
+
+    <div class="tuner-strings" role="group" aria-label="Выберите струну">
+      <button class="tune-string" data-index="0" aria-pressed="false"><b>E</b><small>6-я</small></button>
+      <button class="tune-string" data-index="1" aria-pressed="false"><b>A</b><small>5-я</small></button>
+      <button class="tune-string" data-index="2" aria-pressed="false"><b>D</b><small>4-я</small></button>
+      <button class="tune-string active" data-index="3" aria-pressed="true"><b>G</b><small>3-я</small></button>
+      <button class="tune-string" data-index="4" aria-pressed="false"><b>B</b><small>2-я</small></button>
+      <button class="tune-string" data-index="5" aria-pressed="false"><b>E</b><small>1-я</small></button>
+    </div>
+    <p class="tuner-tip"><svg class="ic"><use href="#i-info"/></svg><span>Приглушите остальные струны ладонью — тюнеру будет проще услышать нужную.</span></p>
+  </section>
+
+  <nav class="tabbar" aria-label="Основная навигация">
+    <button class="tab active" data-go="home"><span class="tab-ico"><svg class="ic"><use href="#i-home"/></svg></span><span>Сегодня</span></button>
+    <button class="tab" data-go="lessons"><span class="tab-ico"><svg class="ic"><use href="#i-lessons"/></svg></span><span>Занятия</span></button>
+    <button class="tab" data-go="songs"><span class="tab-ico"><svg class="ic"><use href="#i-note"/></svg></span><span>Песни</span></button>
+    <button class="tab" data-go="progress"><span class="tab-ico"><svg class="ic"><use href="#i-chart"/></svg></span><span>Прогресс</span></button>
+    <button class="tab" data-go="tuner"><span class="tab-ico"><svg class="ic"><use href="#i-tune"/></svg></span><span>Тюнер</span></button>
+  </nav>
+  <div class="home-indicator" aria-hidden="true"></div>
+
+  <!-- ================= SETTINGS SHEET / DRAWER ================= -->
+  <div class="settings-layer" id="settingsLayer" aria-hidden="true">
+    <div class="settings-backdrop" data-settings-close></div>
+    <section class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <h2 id="settingsTitle">Настройки</h2>
+        <button class="settings-close" type="button" data-settings-close aria-label="Закрыть настройки"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="settings-profile">
+        <span class="profile-avatar" aria-hidden="true">А</span>
+        <span class="profile-copy"><strong>Аня</strong><span>Профиль ученицы</span></span>
+        <svg class="ic profile-arrow" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+      </div>
+
+      <p class="settings-group">Занятия</p>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span class="setting-icon sand"><svg class="ic"><use href="#i-metro"/></svg></span>
+          <span class="setting-copy"><strong>Звук метронома</strong><span>Короткий клик на каждую долю</span></span>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Звук метронома" data-toggle="metro"><i></i></button>
+        </div>
+        <div class="setting-row">
+          <span class="setting-icon sage"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <span class="setting-copy"><strong>Напоминания</strong><span>Мягкое напоминание о занятии</span></span>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Напоминания о занятии" data-toggle="reminders"><i></i></button>
+        </div>
+      </div>
+
+      <p class="settings-group">Микрофон и экран</p>
+      <div class="settings-list">
+        <button class="setting-row setting-link" type="button" data-go="tuner" data-settings-close>
+          <span class="setting-icon sand"><svg class="ic"><use href="#i-mic"/></svg></span>
+          <span class="setting-copy"><strong>Калибровка микрофона</strong><span>Проверить чувствительность в тюнере</span></span>
+          <svg class="ic setting-chevron" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+        </button>
+        <div class="setting-row">
+          <span class="setting-icon sage"><svg class="ic"><use href="#i-rotate"/></svg></span>
+          <span class="setting-copy"><strong>Автоповорот экрана</strong><span>Подстраивать интерфейс под телефон</span></span>
+          <button class="switch on" type="button" role="switch" aria-checked="true" aria-label="Автоповорот экрана" data-toggle="rotate"><i></i></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

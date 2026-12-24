@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YourHMusician · Тихая студия — практичный интерфейс для акустической гитары</title>
+<style>
+@font-face{font-family:"Literata";src:url("quiet-studio/assets/fonts/literata-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Literata";src:url("quiet-studio/assets/fonts/literata-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Manrope";src:url("quiet-studio/assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:"Manrope";src:url("quiet-studio/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap;}
+:root{
+  --paper:#F3EEE5;
+  --paper-2:#FAF7F1;
+  --surface:#FCFAF5;
+  --ink:#2A2420;
+  --ink-2:#544A41;
+  --muted:#817569;
+  --line:rgba(45,35,25,.12);
+  --clay:#AE6A4E;
+  --clay-dark:#97563C;
+  --clay-soft:#F0E2D8;
+  --olive:#5B705D;
+  --olive-dark:#405644;
+  --olive-soft:#E8EDE1;
+  --sand:#EEE4D4;
+  --serif:"Literata",Georgia,serif;
+  --sans:"Manrope","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;}
+a{color:inherit;}
+img{display:block;max-width:100%;}
+p{margin:0;}
+figure{margin:0;}
+.wrap{width:min(1180px,calc(100% - 64px));margin:0 auto;}
+
+/* ---------- header ---------- */
+.site-head{height:82px;display:flex;align-items:center;position:relative;z-index:20;}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+.logo-mark{width:30px;height:30px;border-radius:50%;background:linear-gradient(90deg,#2A2420 50%,#AE6A4E 50%);position:relative;}
+.logo-mark::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--paper);transform:translate(-50%,-50%);}
+.logo-word{font-size:16.5px;font-weight:800;letter-spacing:-.035em;}
+.logo-word span{font-size:10px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:8px;}
+.top-nav{display:flex;align-items:center;gap:29px;font-size:12.5px;font-weight:650;color:var(--ink-2);}
+.top-nav a{text-decoration:none;padding:5px 0;transition:color .18s;}
+.top-nav a:hover{color:var(--clay-dark);}
+.top-cta{height:41px;display:inline-flex;align-items:center;gap:8px;padding:0 17px;border-radius:100px;background:var(--clay-dark);color:#FFF8EF;text-decoration:none;font-size:12px;font-weight:750;letter-spacing:.005em;transition:background .18s,transform .18s;}
+.top-cta:hover{background:#844832;transform:translateY(-1px);}
+.top-cta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ---------- hero ---------- */
+.hero{padding:45px 0 78px;position:relative;overflow:hidden;}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:32px;}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--clay-dark);}
+.kicker::before{content:"";width:21px;height:1.5px;background:currentColor;border-radius:10px;display:block;}
+.hero h1{margin:20px 0 0;font-family:var(--serif);font-weight:460;font-size:clamp(50px,4.17vw,60px);line-height:1.045;letter-spacing:-.032em;color:var(--ink);}
+.hero h1 em{font-style:italic;color:var(--clay-dark);font-weight:450;}
+.hero-lead{margin-top:25px;max-width:555px;font-size:17px;line-height:1.67;font-weight:500;color:var(--ink-2);letter-spacing:-.002em;}
+.hero-lead b{color:var(--ink);font-weight:750;}
+.hero-actions{margin-top:30px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:51px;padding:0 23px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:750;letter-spacing:.006em;transition:background .18s,transform .18s,border-color .18s;white-space:nowrap;}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;}
+.btn-dark{background:var(--clay-dark);color:#FFF8EF;}
+.btn-dark:hover{background:#844832;transform:translateY(-1px);}
+.btn-outline{background:rgba(252,250,245,.5);border:1px solid rgba(45,35,25,.18);color:var(--ink);}
+.btn-outline:hover{background:var(--surface);transform:translateY(-1px);}
+.hero-meta{margin-top:32px;display:flex;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px;font-weight:650;}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px;padding:0 17px;border-left:1px solid var(--line);white-space:nowrap;}
+.hero-meta span:first-child{padding-left:0;border-left:0;}
+.hero-meta i{width:6px;height:6px;border-radius:50%;background:var(--clay);display:block;}
+.hero-meta span:nth-child(2) i{background:var(--olive);}
+.hero-meta span:nth-child(3) i{background:#B8AA98;}
+
+.hero-visual{position:relative;height:594px;min-width:0;}
+.hero-board{position:absolute;left:12px;right:8px;top:45px;height:502px;border-radius:38px;background:#EAE3D6;overflow:hidden;}
+.hero-board::before{content:"";position:absolute;left:-84px;bottom:-126px;width:330px;height:330px;border-radius:50%;background:var(--olive-soft);}
+.hero-board::after{content:"";position:absolute;right:-70px;top:-105px;width:260px;height:260px;border-radius:50%;background:var(--clay-soft);opacity:.72;}
+.hero-shot{position:absolute;border-radius:25px;overflow:hidden;box-shadow:0 26px 44px -25px rgba(53,35,22,.52),0 0 0 1px rgba(51,36,25,.11);background:var(--paper);}
+.hero-shot img{width:100%;height:auto;}
+.shot-lesson{width:205px;left:0;top:73px;transform:rotate(-5deg);z-index:1;}
+.shot-progress{width:205px;right:0;top:63px;transform:rotate(5deg);z-index:1;}
+.shot-home{width:259px;left:50%;margin-left:-129px;top:15px;z-index:2;box-shadow:0 31px 52px -24px rgba(53,35,22,.58),0 0 0 1px rgba(51,36,25,.12);}
+.hero-badge{position:absolute;z-index:4;left:9px;top:30px;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:100px;background:var(--surface);border:1px solid var(--line);font-size:10px;font-weight:750;color:var(--ink-2);box-shadow:0 8px 16px -12px rgba(53,35,22,.35);transform:rotate(-3deg);}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--olive);display:block;}
+
+/* ---------- shared headings ---------- */
+.sec-label{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--clay-dark);}
+.sec-label span{display:inline-grid;place-items:center;min-width:28px;height:21px;padding:0 6px;border-radius:100px;background:var(--clay-soft);font-size:9px;letter-spacing:.07em;}
+.sec-h2{margin-top:14px;font-family:var(--serif);font-weight:470;font-size:clamp(35px,3.8vw,47px);line-height:1.1;letter-spacing:-.026em;color:var(--ink);}
+.sec-h2 em{font-style:italic;color:var(--clay-dark);font-weight:450;}
+.sec-lead{font-size:14.5px;line-height:1.68;color:var(--ink-2);font-weight:500;}
+.sec-lead b{color:var(--ink);font-weight:750;}
+
+/* ---------- changes ---------- */
+.changes{padding:85px 0 82px;background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.changes-head{display:grid;grid-template-columns:1fr .85fr;gap:72px;align-items:end;}
+.principles{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.principle{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:21px 21px 20px;}
+.principle-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.principle-n{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:var(--clay-soft);color:var(--clay-dark);font-family:var(--serif);font-style:italic;font-size:13px;font-weight:550;}
+.principle:nth-child(2) .principle-n,.principle:nth-child(4) .principle-n{background:var(--olive-soft);color:var(--olive-dark);}
+.principle:nth-child(3) .principle-n,.principle:nth-child(6) .principle-n{background:var(--sand);color:#72583D;}
+.principle h3{font-size:14.5px;font-weight:800;line-height:1.3;letter-spacing:-.015em;color:var(--ink);}
+.principle p{font-size:12.3px;line-height:1.65;font-weight:500;color:var(--ink-2);}
+.principle p b{color:var(--ink);font-weight:750;}
+
+.system-strip{margin-top:15px;display:grid;grid-template-columns:1.15fr .9fr .9fr;gap:13px;}
+.sys-card{border:1px solid var(--line);border-radius:19px;padding:19px 21px;background:rgba(252,250,245,.54);}
+.sys-card small{display:block;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;}
+.pal{display:flex;gap:7px;margin-bottom:11px;}
+.pal i{width:27px;height:27px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(45,35,25,.08);}
+.sys-title{font-size:12.5px;font-weight:750;color:var(--ink);}
+.sys-desc{margin-top:3px;font-size:11px;line-height:1.55;font-weight:550;color:var(--muted);}
+.type-sample-literata{font-family:var(--serif);font-size:24px;line-height:1.1;letter-spacing:-.018em;font-weight:520;color:var(--ink);margin-bottom:8px;}
+.type-sample-italic{font-family:var(--serif);font-style:italic;color:var(--clay-dark);}
+.type-sample-manrope{font-family:var(--sans);font-size:15px;font-weight:750;letter-spacing:-.012em;color:var(--ink);line-height:1.2;margin-bottom:8px;}
+.removed{margin-top:13px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:10.5px;font-weight:650;color:var(--muted);}
+.removed b{font-weight:800;color:var(--ink-2);margin-right:3px;}
+.removed span{height:27px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;background:rgba(42,36,32,.055);color:#746659;text-decoration:line-through;text-decoration-color:rgba(116,102,89,.55);}
+
+/* ---------- screens gallery ---------- */
+.screens{padding:86px 0 91px;}
+.screens-head{display:grid;grid-template-columns:1fr .82fr;gap:72px;align-items:end;}
+.gallery{max-width:1030px;margin:34px auto 0;border-radius:34px;padding:34px 31px 31px;background:#EAE3D6;border:1px solid rgba(45,35,25,.065);}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px 26px;}
+.shot{display:block;border-radius:21px;overflow:hidden;box-shadow:0 17px 26px -21px rgba(52,35,22,.51),0 0 0 1px rgba(52,35,22,.1);transition:transform .2s ease,box-shadow .2s ease;background:var(--paper);}
+.shot img{width:100%;height:auto;}
+.shot:hover{transform:translateY(-6px);box-shadow:0 24px 31px -21px rgba(52,35,22,.54),0 0 0 1px rgba(52,35,22,.1);}
+.shot-more{aspect-ratio:390/844;border-radius:21px;padding:28px 25px 26px;display:flex;flex-direction:column;justify-content:flex-start;text-decoration:none;color:var(--ink);background:linear-gradient(155deg,#E8EEE2 0%,#DCE6D5 100%);border:1px solid rgba(64,86,68,.15);box-shadow:0 17px 26px -23px rgba(48,68,54,.38);transition:transform .22s ease,box-shadow .22s ease;overflow:hidden;}
+.shot-more:hover{transform:translateY(-6px);box-shadow:0 24px 31px -22px rgba(48,68,54,.42);}
+.shot-more small{display:block;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--olive-dark);}
+.shot-more h3{margin:13px 0 0;font-family:var(--serif);font-weight:480;font-size:31px;line-height:1.13;letter-spacing:-.022em;color:var(--ink);}
+.shot-more h3 em{font-style:italic;color:var(--olive-dark);}
+.shot-more-graphic{margin-top:30px;position:relative;width:112px;height:54px;border:1.5px solid rgba(64,86,68,.54);border-radius:9px;background:rgba(252,250,245,.37);}
+.shot-more-graphic::before{content:"";position:absolute;left:10px;top:11px;width:32px;height:3px;border-radius:10px;background:var(--olive-dark);opacity:.72;box-shadow:0 8px 0 rgba(64,86,68,.26),0 16px 0 rgba(64,86,68,.16);}
+.shot-more-graphic::after{content:"";position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;border:1.3px solid rgba(64,86,68,.5);box-shadow:inset 0 0 0 5px rgba(252,250,245,.4);}
+.shot-more-foot{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:750;color:var(--olive-dark);letter-spacing:.008em;}
+.shot-more-foot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.shot-cap{padding:15px 3px 0;}
+.shot-num{font-family:var(--serif);font-style:italic;font-weight:550;font-size:11px;color:var(--clay-dark);margin-right:6px;}
+.shot-cap strong{font-size:14px;line-height:1.4;font-weight:800;letter-spacing:-.012em;color:var(--ink);}
+.shot-cap span{display:block;margin-top:5px;font-size:11.8px;line-height:1.58;font-weight:550;color:#746557;}
+
+/* ---------- landscape ---------- */
+.landscape{padding:84px 0 88px;background:linear-gradient(180deg,#ECF0E8 0%,#F1F1E8 48%,var(--paper) 100%);border-top:1px solid rgba(64,86,68,.1);}
+.landscape-head{display:grid;grid-template-columns:1fr .82fr;gap:72px;align-items:end;}
+.landscape .sec-label{color:var(--olive-dark);}
+.landscape .sec-label span{background:#DCE6D6;}
+.landscape .sec-h2 em{color:var(--olive-dark);}
+.land-grid{margin-top:33px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.landscape .shot{border-radius:22px;}
+.landscape .shot-cap{padding:14px 4px 0;}
+.landscape .shot-num{color:var(--olive-dark);}
+.landscape .shot-cap strong{font-size:14px;}
+.landscape .shot-cap span{color:#5F7262;}
+.land-actions{margin-top:27px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.btn-olive{background:var(--olive-dark);color:#F7F4EA;}
+.btn-olive:hover{background:#34483A;transform:translateY(-1px);}
+.land-note{font-size:10.5px;line-height:1.55;font-weight:600;color:#687A6A;max-width:520px;}
+.land-note code{font-family:ui-monospace,Consolas,monospace;font-size:10px;background:rgba(64,86,68,.09);padding:1px 5px;border-radius:5px;color:#364D3D;white-space:nowrap;}
+
+/* ---------- research ---------- */
+.research{padding:83px 0 86px;background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.research .sec-h2{max-width:720px;}
+.research-lead{margin-top:16px;max-width:650px;}
+.ref-block{margin-top:33px;}
+.ref-cap{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:10.5px;font-weight:600;margin-bottom:11px;}
+.ref-cap strong{color:var(--ink-2);font-weight:750;}
+.refs{display:grid;grid-template-columns:repeat(8,1fr);gap:13px;}
+.ref{display:block;position:relative;border-radius:13px;overflow:hidden;box-shadow:0 11px 18px -16px rgba(44,29,19,.37),0 0 0 1px rgba(44,29,19,.09);transition:transform .18s;}
+.ref:hover{transform:translateY(-3px);}
+.ref img{width:100%;height:auto;aspect-ratio:1242/2208;object-fit:cover;object-position:center;}
+.ref::after{content:attr(data-n);position:absolute;left:7px;bottom:7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:rgba(25,19,16,.8);color:#FFF1DD;font-size:8.5px;font-weight:750;}
+.research-note{margin-top:11px;font-size:10px;line-height:1.55;font-weight:550;color:var(--muted);}
+.insights{margin-top:29px;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;}
+.insight{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:20px 21px;}
+.insight small{display:block;font-family:var(--serif);font-style:italic;font-size:12px;color:var(--olive-dark);margin-bottom:6px;}
+.insight h3{margin:0 0 6px;font-size:14px;font-weight:800;letter-spacing:-.012em;line-height:1.35;color:var(--ink);}
+.insight p{font-size:12px;line-height:1.65;font-weight:500;color:var(--ink-2);}
+.insight p b{color:var(--ink);font-weight:750;}
+
+/* ---------- prototype cta ---------- */
+.proto{padding:78px 0 76px;}
+.proto-card{border-radius:30px;padding:37px 40px 38px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;background:#2E2824;color:#FFF5E8;position:relative;overflow:hidden;}
+.proto-card::after{content:"";position:absolute;right:230px;top:-106px;width:300px;height:300px;border-radius:50%;background:rgba(174,106,78,.13);pointer-events:none;}
+.proto-copy{position:relative;z-index:1;}
+.proto-kicker{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#D7B69F;}
+.proto-card h2{margin-top:9px;font-family:var(--serif);font-weight:470;font-size:35px;line-height:1.14;letter-spacing:-.021em;color:#FFF6EA;}
+.proto-card p{margin-top:10px;max-width:645px;font-size:12.8px;line-height:1.67;font-weight:500;color:#D5C4B6;}
+.proto-actions{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:11px;}
+.proto-btn{height:52px;padding:0 23px;background:#D9C1A9;color:#2D221B;border-radius:100px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:12.5px;font-weight:800;white-space:nowrap;transition:background .18s,transform .18s;}
+.proto-btn:hover{background:#E8D3BE;transform:translateY(-1px);}
+.proto-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
+.proto-hint{font-size:9.5px;font-weight:600;color:#A99587;letter-spacing:.02em;text-align:center;max-width:220px;line-height:1.5;}
+.proto-card code{font-family:ui-monospace,Consolas,monospace;font-size:11.8px;color:#EAD3BE;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:5px;}
+
+/* ---------- footer ---------- */
+footer{padding:30px 0 36px;background:#25201D;color:#BDAEA0;}
+.footer-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:48px;}
+.footer-brand{display:inline-flex;align-items:center;gap:10px;color:#FFF2E4;text-decoration:none;}
+.footer-brand .logo-mark{background:linear-gradient(90deg,#F0E5D4 50%,#C48B70 50%);}
+.footer-brand .logo-mark::after{background:#25201D;}
+.footer-brand .logo-word span{color:#9E8D7F;}
+.footer-copy{margin-top:11px;max-width:690px;font-size:10.5px;line-height:1.67;font-weight:500;color:#9F8D7F;}
+.footer-links{display:flex;flex-direction:column;align-items:flex-end;gap:7px;font-size:11px;font-weight:650;white-space:nowrap;}
+.footer-links a{color:#E4CFBB;text-decoration:none;}
+.footer-links a:hover{color:#F1B48E;}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(28,23,20,.9);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:30px;}
+.lightbox.open{display:flex;}
+.lightbox img{max-height:calc(100vh - 72px);max-width:min(92vw,620px);width:auto;height:auto;border-radius:24px;box-shadow:0 35px 90px rgba(0,0,0,.46);}
+.lightbox-close{position:absolute;right:28px;top:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,240,220,.24);background:rgba(255,255,255,.07);color:#FFF0DA;font-size:22px;cursor:pointer;display:grid;place-items:center;line-height:1;}
+.lightbox-cap{position:absolute;left:0;right:0;bottom:17px;text-align:center;color:#E4D1BF;font-size:11px;font-weight:600;letter-spacing:.02em;pointer-events:none;}
+
+@media (max-width:1120px){
+  .top-nav{gap:21px;}
+  .hero-grid{gap:15px;}
+  .hero-visual{transform:scale(.9);transform-origin:center right;}
+  .refs{grid-template-columns:repeat(4,1fr);gap:15px;}
+}
+@media (max-width:960px){
+  .wrap{width:min(100% - 44px,760px);}
+  .top-nav{display:none;}
+  .hero{padding-top:26px;}
+  .hero-grid,.changes-head,.screens-head{grid-template-columns:1fr;gap:20px;}
+  .hero-visual{transform:none;width:min(100%,570px);margin:5px auto 0;}
+  .principles,.insights{grid-template-columns:1fr 1fr;}
+  .system-strip{grid-template-columns:1fr;}
+  .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;}
+  .landscape-head{grid-template-columns:1fr;gap:20px;}
+  .proto-card{grid-template-columns:1fr;gap:24px;}
+  .proto-actions{align-items:flex-start;}
+  .footer-grid{flex-direction:column;gap:23px;}
+  .footer-links{align-items:flex-start;white-space:normal;}
+}
+@media (max-width:680px){
+  .wrap{width:calc(100% - 32px);}
+  .site-head{height:70px;}
+  .logo-word span{display:none;}
+  .hero h1{font-size:49px;}
+  .hero-lead{font-size:16px;}
+  .hero-visual{height:516px;transform:scale(.84);transform-origin:top center;margin-bottom:-85px;}
+  .principles,.insights{grid-template-columns:1fr;}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 17px;}
+  .land-grid{grid-template-columns:1fr;gap:23px;}
+  .shot-more{max-width:286px;width:100%;margin:0 auto;aspect-ratio:auto;min-height:340px;}
+  .gallery{padding:24px 16px 23px;border-radius:27px;}
+  .refs{grid-template-columns:repeat(3,1fr);gap:11px;}
+  .proto-card{padding:30px 24px 31px;}
+  .proto-card h2{font-size:29px;}
+  .footer-brand .logo-word span{display:none;}
+}
+@media (max-width:430px){
+  .hero-visual{transform:scale(.68);height:440px;margin-bottom:-153px;}
+  .shots{grid-template-columns:1fr;}
+  .shot{max-width:286px;margin:0 auto;}
+  .shot-cap{text-align:center;}
+  .hero-meta span{padding:0 10px;font-size:10px;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="YourHMusician — наверх"><span class="logo-mark"></span><span class="logo-word">YourHMusician<span>Редизайн интерфейса</span></span></a>
+    <nav class="top-nav" aria-label="Разделы презентации">
+      <a href="#changes">Что нового</a>
+      <a href="#screens">Экраны</a>
+      <a href="#landscape">Ландшафт</a>
+      <a href="#research">Исследование</a>
+      <a href="#prototype">Прототип</a>
+    </nav>
+    <a class="top-cta" href="quiet-studio/index.html#home" target="_blank" rel="noopener">Открыть прототип <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">YourHMusician · Тихая студия · обновление</span>
+        <h1>Меньше лишнего.<br><em>Больше практики.</em></h1>
+        <p class="hero-lead"><b>YourHMusician</b> стал удобнее: появилась отдельная вкладка «Занятия», по нажатию на аватар открывается меню настроек, а план на сегодня избавлен от лишних статусов. В тренировке и песне остаётся только необходимое для игры.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#screens">Смотреть экраны <svg viewBox="0 0 24 24"><path d="M12 4.5v15m-6.2-5.7L12 20l6.2-6.2"/></svg></a>
+          <a class="btn btn-outline" href="quiet-studio/index.html#home" target="_blank" rel="noopener">Открыть интерактивный прототип <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+        </div>
+        <div class="hero-meta"><span><i></i>Портрет + ландшафт</span><span><i></i>9 экранов</span><span><i></i>2 акцента</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Обновлённые экраны интерфейса">
+        <div class="hero-board"></div>
+        <div class="hero-shot shot-lesson"><img src="quiet-studio/screenshots/portrait/04-trenirovka.png" alt="Фокусный экран тренировки: только аккорд, аппликатура, перебор и транспорт"></div>
+        <div class="hero-shot shot-progress"><img src="quiet-studio/screenshots/portrait/07-progress.png" alt="Экран прогресса без лишних подписей"></div>
+        <div class="hero-shot shot-home"><img src="quiet-studio/screenshots/portrait/01-segodnya.png" alt="Главный экран YourHMusician «План на сегодня»"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHANGES ================= -->
+  <section class="changes" id="changes">
+    <div class="wrap">
+      <div class="changes-head">
+        <div><span class="sec-label"><span>01</span>Что нового</span><h2 class="sec-h2">Ещё понятнее.<br><em>Всё под рукой.</em></h2></div>
+        <p class="sec-lead">Добавили отдельную вкладку <b>«Занятия»</b> и меню настроек по нажатию на аватар профиля. Одновременно убрали лишнее: из «Плана на сегодня» исчезли статусы микрофона и строя, в тюнере теперь короткое <b>«Слушаю»</b>, а в тренировке и песне остаётся только то, что нужно во время игры.</p>
+      </div>
+
+      <div class="principles">
+        <article class="principle"><div class="principle-top"><span class="principle-n">01</span><h3>Отдельная вкладка «Занятия»</h3></div><p>Пять вкладок в портрете и в боковой панели ландшафта: Сегодня, Занятия, Песни, Прогресс, Тюнер. На новой вкладке — <b>курс «Акустика с нуля»</b>, прогресс 2 из 5, пройденные темы, текущий шаг и следующие занятия.</p></article>
+        <article class="principle"><div class="principle-top"><span class="principle-n">02</span><h3>Настройки по нажатию на аватар</h3></div><p>Аватар в правом верхнем углу больше не ведёт на прогресс. Он открывает <b>меню настроек</b>: в портрете — шторку снизу, в ландшафте — панель справа. Внутри профиль, звук метронома, напоминания, калибровка микрофона и автоповорот.</p></article>
+        <article class="principle"><div class="principle-top"><span class="principle-n">03</span><h3>План на сегодня стал короче</h3></div><p>Из карточки основного занятия убраны строки <b>«Микрофон готов» и «Строй стандартный»</b>. Остались название занятия, длительность, шаг 3 из 5, кнопка «Продолжить занятие» и следующие задачи.</p></article>
+        <article class="principle"><div class="principle-top"><span class="principle-n">04</span><h3>Тюнер говорит «Слушаю»</h3></div><p>Вместо длинного «Микрофон слушает» — короткое статусное слово <b>«Слушаю»</b>. Крупная нота, шкала в центах, вердикт и выбор струны остались без изменений.</p></article>
+        <article class="principle"><div class="principle-top"><span class="principle-n">05</span><h3>Тренировка и песня без помех</h3></div><p>На тренировке — только аккорд с аппликатурой, перебор, короткий отклик и транспорт. В песне «У костра» — только прогрессия, текущий аккорд, перебор и управление. <b>Ничего, что отвлекало бы от гитары.</b></p></article>
+        <article class="principle"><div class="principle-top"><span class="principle-n">06</span><h3>Бренд и ландшафт</h3></div><p>В шапке приложения — логотип и название <b>YourHMusician</b> с сайта. При повороте телефона интерфейс перестраивается: навигация становится боковой панелью, а фокусные экраны занимают всю ширину.</p></article>
+      </div>
+
+      <div class="system-strip">
+        <div class="sys-card"><small>Цветовая система</small><div class="pal"><i style="background:#F3EEE5"></i><i style="background:#FCFAF5"></i><i style="background:#2A2420"></i><i style="background:#97563C"></i><i style="background:#AE6A4E"></i><i style="background:#5B705D"></i><i style="background:#E8EDE1"></i></div><div class="sys-title">Терракота × олива на тёплой бумаге</div><div class="sys-desc">Терракота — действия и текущий шаг. Олива — статус, прогресс и подсказки. Никаких дополнительных ярких акцентов.</div></div>
+        <div class="sys-card"><small>Типографика</small><div class="type-sample-literata">Заголовки — <span class="type-sample-italic">Literata</span></div><div class="sys-desc">Literata осталась для названий экранов, ключевых чисел и тёплого характера. Все рабочие подписи и кнопки — Manrope.</div></div>
+        <div class="sys-card"><small>Чего больше нет в интерфейсе</small><div style="height:6px"></div><div class="removed"><span>неон</span><span>градиенты</span><span>свечения</span><span>золото</span><span>декоративная гитара</span><span>конфетти</span><span>искры</span><span>серия ×12</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREENS ================= -->
+  <section class="screens" id="screens">
+    <div class="wrap">
+      <div class="screens-head">
+        <div><span class="sec-label"><span>02</span>Обновлённые экраны</span><h2 class="sec-h2">Девять экранов.<br><em>Ничего лишнего.</em></h2></div>
+        <p class="sec-lead">Каждый экран можно открыть в увеличенном виде — просто нажмите на изображение. В интерактивном прототипе работают переходы, вкладка «Занятия», меню настроек, демонстрация перебора, темп, пауза и переключение струн тюнера.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="shots">
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/01-segodnya.png" target="_blank"><img src="quiet-studio/screenshots/portrait/01-segodnya.png" alt="Главный экран YourHMusician «План на сегодня» без статусов микрофона и строя"></a>
+            <figcaption class="shot-cap"><span class="shot-num">01</span><strong>План на сегодня</strong><span>Логотип и имя YourHMusician, одно основное занятие, шаг 3 из 5 и кнопка «Продолжить занятие». Статусы микрофона и строя убраны.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/02-zanyatiya.png" target="_blank"><img src="quiet-studio/screenshots/portrait/02-zanyatiya.png" alt="Новая вкладка «Занятия»"></a>
+            <figcaption class="shot-cap"><span class="shot-num">02</span><strong>Занятия</strong><span>Новая вкладка с курсом «Акустика с нуля»: 2 из 5 пройдено, две завершённые темы, текущий шаг 03 и два следующих занятия.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/03-pesni.png" target="_blank"><img src="quiet-studio/screenshots/portrait/03-pesni.png" alt="Экран «Песни»"></a>
+            <figcaption class="shot-cap"><span class="shot-num">03</span><strong>Песни</strong><span>Компактная рекомендация «Тихий вечер» и простой список. У каждой песни — техника, аккорды, время и сложность.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/04-trenirovka.png" target="_blank"><img src="quiet-studio/screenshots/portrait/04-trenirovka.png" alt="Фокусный экран тренировки"></a>
+            <figcaption class="shot-cap"><span class="shot-num">04</span><strong>Тренировка: только необходимое</strong><span>Ни заголовка урока, ни большой плашки наставника. В центре — Am и аппликатура, перебор p–i–m–a, внизу — темп, play и метроном.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/05-pesnya.png" target="_blank"><img src="quiet-studio/screenshots/portrait/05-pesnya.png" alt="Фокусный экран песни «У костра»"></a>
+            <figcaption class="shot-cap"><span class="shot-num">05</span><strong>Песня «У костра»</strong><span>Отдельный минимальный режим: дорожка Am → C → G → Am, текущий аккорд со схемой, один перебор и управление демонстрацией.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/06-rezultat.png" target="_blank"><img src="quiet-studio/screenshots/portrait/06-rezultat.png" alt="Экран итога занятия"></a>
+            <figcaption class="shot-cap"><span class="shot-num">06</span><strong>Итог занятия</strong><span>88% точности, три понятные метрики и один конкретный совет. Без конфетти, очков и коллекционных наград.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/07-progress.png" target="_blank"><img src="quiet-studio/screenshots/portrait/07-progress.png" alt="Экран прогресса без лишних подписей"></a>
+            <figcaption class="shot-cap"><span class="shot-num">07</span><strong>Прогресс без лишних слов</strong><span>Только факты: 54 минуты за неделю, цель 60, спокойный график и навыки. Без фраз про «бережный темп» и штрафы.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/08-tyuner.png" target="_blank"><img src="quiet-studio/screenshots/portrait/08-tyuner.png" alt="Экран настройки гитары со статусом «Слушаю»"></a>
+            <figcaption class="shot-cap"><span class="shot-num">08</span><strong>Настройка гитары</strong><span>Короткий статус «Слушаю» вместо «Микрофон слушает». Крупная нота, шкала в центах, понятный вердикт и выбор струны.</span></figcaption>
+          </figure>
+          <figure class="shot-card">
+            <a class="shot" href="quiet-studio/screenshots/portrait/09-nastroyki.png" target="_blank"><img src="quiet-studio/screenshots/portrait/09-nastroyki.png" alt="Меню настроек, открытое по нажатию на аватар"></a>
+            <figcaption class="shot-cap"><span class="shot-num">09</span><strong>Настройки по нажатию на аватар</strong><span>Шторка снизу: профиль ученицы, звук метронома, напоминания, переход к калибровке микрофона и автоповорот экрана.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LANDSCAPE ================= -->
+  <section class="landscape" id="landscape">
+    <div class="wrap">
+      <div class="landscape-head">
+        <div><span class="sec-label"><span>03</span>Горизонтальный режим</span><h2 class="sec-h2">Телефон повернули —<br><em>интерфейс подстроился.</em></h2></div>
+        <p class="sec-lead">Горизонтальная ориентация — полноценный режим, а не повёрнутая картинка. Навигация уходит в <b>левую боковую панель</b>, контент перестраивается в две колонки, а практика получает всю ширину экрана. В тренировке и песне остаётся только то, что нужно во время игры.</p>
+      </div>
+      <div class="land-grid">
+        <figure>
+          <a class="shot" href="quiet-studio/screenshots/landscape/04-trenirovka.png" target="_blank"><img src="quiet-studio/screenshots/landscape/04-trenirovka.png" alt="Тренировка в горизонтальном режиме 844×390"></a>
+          <figcaption class="shot-cap"><span class="shot-num">A</span><strong>Тренировка · 844×390</strong><span>Слева — крупный аккорд и аппликатура, справа — вся последовательность перебора. Внизу только короткий отклик микрофона и транспорт.</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="quiet-studio/screenshots/landscape/05-pesnya.png" target="_blank"><img src="quiet-studio/screenshots/landscape/05-pesnya.png" alt="Песня «У костра» в горизонтальном режиме 844×390"></a>
+          <figcaption class="shot-cap"><span class="shot-num">B</span><strong>Песня «У костра» · 844×390</strong><span>Прогрессия аккордов, текущий аккорд со схемой, перебор и управление — всё на одном экране без прокрутки и лишних блоков.</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="quiet-studio/screenshots/landscape/01-segodnya.png" target="_blank"><img src="quiet-studio/screenshots/landscape/01-segodnya.png" alt="Главный экран в горизонтальном режиме"></a>
+          <figcaption class="shot-cap"><span class="shot-num">C</span><strong>План на сегодня · 844×390</strong><span>Вкладки становятся вертикальной панелью слева. План и задачи — в левой колонке, основное занятие — в правой.</span></figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="quiet-studio/screenshots/landscape/08-tyuner.png" target="_blank"><img src="quiet-studio/screenshots/landscape/08-tyuner.png" alt="Тюнер в горизонтальном режиме"></a>
+          <figcaption class="shot-cap"><span class="shot-num">D</span><strong>Настройка гитары · 844×390</strong><span>Крупная нота слева, шкала и вердикт справа. Выбор струн остаётся под рукой в соседней колонке.</span></figcaption>
+        </figure>
+      </div>
+      <div class="land-actions">
+        <a class="btn btn-olive" href="quiet-studio/index.html?orientation=landscape#lesson" target="_blank" rel="noopener">Открыть ландшафтный прототип <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+        <p class="land-note">«Занятия», «Песни», итог, «Прогресс» и меню настроек тоже перестраиваются под ландшафт — все 9 кадров лежат в <code>UI/quiet-studio/screenshots/landscape</code>. На реальном телефоне режим включается автоматически при повороте; на компьютере можно добавить <code>?orientation=landscape</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="research" id="research">
+    <div class="wrap">
+      <span class="sec-label"><span>04</span>Опора на исследование</span>
+      <h2 class="sec-h2">Механики Yousician —<br><em>в спокойном исполнении.</em></h2>
+      <p class="sec-lead research-lead">Мы по-прежнему опираемся на разбор официальных материалов Yousician: игровой путь, мгновенную обратную связь, аппликатуры, каталог песен, тюнер и привычку заниматься. Но в новом интерфейсе <b>геймификация стала фоновой</b>, а не главным визуальным приёмом.</p>
+
+      <div class="ref-block">
+        <div class="ref-cap"><span><strong>Официальные промо-кадры Yousician в Google Play</strong> · v5.45.0 · для внутреннего исследования</span><span>Сохранены в <code>references/yousician-play</code></span></div>
+        <div class="refs">
+          <a class="ref" data-n="1" href="references/yousician-play/01.jpg" target="_blank"><img src="references/yousician-play/01.jpg" alt="Yousician, промо-кадр 1: игровая лента нот"></a>
+          <a class="ref" data-n="2" href="references/yousician-play/02.jpg" target="_blank"><img src="references/yousician-play/02.jpg" alt="Yousician, промо-кадр 2: аккорды, табы и аппликатура"></a>
+          <a class="ref" data-n="3" href="references/yousician-play/03.jpg" target="_blank"><img src="references/yousician-play/03.jpg" alt="Yousician, промо-кадр 3: каталог песен"></a>
+          <a class="ref" data-n="4" href="references/yousician-play/04.jpg" target="_blank"><img src="references/yousician-play/04.jpg" alt="Yousician, промо-кадр 4: учебный путь"></a>
+          <a class="ref" data-n="5" href="references/yousician-play/05.jpg" target="_blank"><img src="references/yousician-play/05.jpg" alt="Yousician, промо-кадр 5: тюнер, челленджи и видео"></a>
+          <a class="ref" data-n="6" href="references/yousician-play/06.jpg" target="_blank"><img src="references/yousician-play/06.jpg" alt="Yousician, промо-кадр 6: обратная связь в реальном времени"></a>
+          <a class="ref" data-n="7" href="references/yousician-play/07.jpg" target="_blank"><img src="references/yousician-play/07.jpg" alt="Yousician, промо-кадр 7: прогресс, бейджи, активность"></a>
+          <a class="ref" data-n="8" href="references/yousician-play/08.jpg" target="_blank"><img src="references/yousician-play/08.jpg" alt="Yousician, промо-кадр 8: акустическая и электрическая гитара"></a>
+        </div>
+        <p class="research-note">Это рекламные материалы Yousician Ltd. для изучения; они не входят в дизайн «Лада». Все 14 кадров из Google Play и App Store, а также подробный разбор — в папке <code>research/</code>.</p>
+      </div>
+
+      <div class="insights">
+        <article class="insight"><small>Путь → план</small><h3>Вместо уровней и звёзд — один шаг на сегодня</h3><p>Yousician мотивирует видимой лестницей уровней. Мы сохранили ощущение пути, но показываем только <b>текущее занятие и следующий шаг</b>, чтобы не перегружать главный экран.</p></article>
+        <article class="insight"><small>Обратная связь → подсказка</small><h3>Вместо «Perfect» и серии — спокойный совет</h3><p>Мгновенные оценки работают в игре, но могут давить. В «Тихой студии» микрофон подсказывает <b>что именно улучшить</b>: «Средний — по второй. Пусть звучит».</p></article>
+        <article class="insight"><small>Игра → бережная привычка</small><h3>Вместо огня и искр — регулярность и цель</h3><p>Серии и награды заменены <b>прогрессом к недельной цели и мягкой статистикой</b>. Пользователь возвращается потому, что видит пользу и не боится осуждения за пропуск.</p></article>
+        <article class="insight"><small>Аккорды → акустические приёмы</small><h3>Аппликатура и пальцы в фокусе</h3><p>В тренировке остаются <b>аккорд, аппликатура и последовательность p–i–m–a</b>. В песне к ним добавляется только дорожка аккордов. Это проще для телефона и полезнее для реальной акустической практики, чем плотная игровая лента.</p></article>
+        <article class="insight"><small>Каталог → осознанный выбор</small><h3>Песня под текущий навык</h3><p>Вместо больших промо-обложек — компактная рекомендация и честные метки. Перед стартом видно <b>технику, аккорды, длительность и сложность</b>, поэтому проще выбрать посильную песню.</p></article>
+        <article class="insight"><small>Тюнер → обязательный инструмент</small><h3>Настройка без лишних деталей</h3><p>Отдельный экран с крупной нотой, отклонением в центах и выбором струны. Он оформлен теми же <b>двумя акцентами и нейтральными поверхностями</b>, что и всё приложение.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROTOTYPE CTA ================= -->
+  <section class="proto" id="prototype">
+    <div class="wrap">
+      <div class="proto-card">
+        <div class="proto-copy">
+          <p class="proto-kicker">Интерактивный прототип</p>
+          <h2>Прототип можно проверить в деле.</h2>
+          <p>Откройте <code>quiet-studio/index.html</code>: переключайтесь между пятью вкладками, откройте новый курс «Занятия», нажмите на аватар, чтобы вызвать настройки, запустите тренировку или песню «У костра». Поверните окно в горизонтальный формат или откройте <code>?orientation=landscape</code>. Это дизайн-прототип: микрофон и аудиоанализ не подключены, а все показатели и песни — демонстрационные.</p>
+        </div>
+        <div class="proto-actions">
+          <a class="proto-btn" href="quiet-studio/index.html#home" target="_blank" rel="noopener">Открыть прототип <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+          <span class="proto-hint">HTML · локально · портрет и ландшафт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-brand" href="#top"><span class="logo-mark"></span><span class="logo-word">YourHMusician<span>Тихая студия</span></span></a>
+      <p class="footer-copy">YourHMusician — концепт приложения для обучения игре на акустической гитаре. Логотип и название перенесены из шапки страницы-презентации. Имена, названия песен, исполнители и показатели вымышлены и нужны только для демонстрации. Проект не связан с Yousician Ltd.; официальные материалы приложения используются только как внутренний исследовательский материал. Шрифты Literata и Manrope распространяются по SIL Open Font License.</p>
+    </div>
+    <div class="footer-links">
+      <a href="quiet-studio/index.html#home" target="_blank" rel="noopener">Интерактивный прототип ↗</a>
+      <a href="research/yousician-ui-teardown.md">Разбор интерфейса Yousician →</a>
+      <a href="README.md">Карта папки UI для человека и агента →</a>
+      <a href="AGENTS.md">Краткая инструкция для следующего агента →</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенный экран">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+  <img id="lightboxImg" alt="">
+  <div class="lightbox-cap">Нажмите вне изображения или Esc, чтобы закрыть · PNG 780 × 1688</div>
+</div>
+
+<script>
+(() => {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  document.addEventListener('click', e => {
+    const shot = e.target.closest('.shot');
+    if (shot) { e.preventDefault(); img.src = shot.getAttribute('href'); img.alt = shot.querySelector('img')?.alt || ''; box.classList.add('open'); document.body.style.overflow='hidden'; return; }
+    if (e.target === box || e.target.closest('#lightboxClose')) { box.classList.remove('open'); img.removeAttribute('src'); document.body.style.overflow=''; }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) { box.classList.remove('open'); img.removeAttribute('src'); document.body.style.overflow=''; } });
+})();
+</script>
+</body>
+</html>

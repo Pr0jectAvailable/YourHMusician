@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "product": "YourHMusician",
+    "prototype": "quiet-studio/index.html",
+    "updated": "2026-12-22",
+    "viewport": {"portrait": [390, 844], "landscape": [844, 390]},
+    "screenshots": {"portrait": "quiet-studio/screenshots/portrait", "landscape": "quiet-studio/screenshots/landscape"},
+    "capture": "UI/tools/capture.mjs"
+  },
+  "urlParameters": {
+    "hash": "home | lessons | songs | lesson | song | result | progress | tuner",
+    "still": "?still=1 disables demo auto-run/animations for deterministic screenshots",
+    "orientation": "?orientation=landscape forces the landscape phone preview on desktop",
+    "examplePortrait": "quiet-studio/index.html?still=1#home",
+    "exampleLandscape": "quiet-studio/index.html?still=1&orientation=landscape#lesson"
+  },
+  "mainTabs": [
+    {"id": "home", "label": "Сегодня", "icon": "#i-home", "purpose": "План на сегодня и быстрые переходы"},
+    {"id": "lessons", "label": "Занятия", "icon": "#i-lessons", "purpose": "Курс, список занятий и прогресс курса"},
+    {"id": "songs", "label": "Песни", "icon": "#i-note", "purpose": "Библиотека песен и рекомендация"},
+    {"id": "progress", "label": "Прогресс", "icon": "#i-chart", "purpose": "Недельная статистика и навыки"},
+    {"id": "tuner", "label": "Тюнер", "icon": "#i-tune", "purpose": "Настройка акустической гитары"}
+  ],
+  "hiddenTabScreens": ["lesson", "song", "result"],
+  "screens": [
+    {
+      "id": "home",
+      "title": "План на сегодня",
+      "route": "#home",
+      "type": "main tab",
+      "purpose": "Один основной шаг на сегодня; что делать после занятия.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/01-segodnya.png", "landscape": "quiet-studio/screenshots/landscape/01-segodnya.png"},
+      "keySelectors": [".today-card", ".today-title", ".steps-row", ".today-card .btn-main", ".task[data-go=\"song\"]", ".task.upcoming", ".avatar"],
+      "actions": [
+        {"trigger": ".today-card .btn-main", "result": "go('lesson')"},
+        {"trigger": ".task[data-go=\"song\"]", "result": "go('song')"},
+        {"trigger": ".avatar", "result": "openSettings()"},
+        {"trigger": ".tabbar .tab[data-go=...]", "result": "go(tab id)"}
+      ],
+      "contentRules": ["Нет строк «Микрофон готов» и «Строй стандартный».", "Основное занятие: «Перебор: бас и три пальца», 8 минут, шаг 3 из 5."],
+      "landscape": "CSS grid: left column brand/heading/tasks, right column main today card; tabbar becomes left rail."
+    },
+    {
+      "id": "lessons",
+      "title": "Занятия",
+      "route": "#lessons",
+      "type": "main tab",
+      "purpose": "Отдельная вкладка курса «Акустика с нуля»: прогресс и список занятий.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/02-zanyatiya.png", "landscape": "quiet-studio/screenshots/landscape/02-zanyatiya.png"},
+      "keySelectors": [".lessons-head", ".course-card", ".course-bar", ".lesson-list", ".lesson-item.done", ".lesson-item.current", ".lesson-item.upcoming"],
+      "actions": [{"trigger": ".lesson-item", "result": "go('lesson') — demo stub, same Training screen regardless of row"}, {"trigger": ".avatar", "result": "openSettings()"}],
+      "data": {"course": "Акустика с нуля", "completed": 2, "total": 5, "items": ["Посадка и первая нота", "Чистые открытые аккорды", "Перебор: бас и три пальца", "Мягкий бой «шестёрка»", "Песня «У костра»"]},
+      "landscape": "Two columns: heading + compact course card left, full lesson list right."
+    },
+    {
+      "id": "songs",
+      "title": "Песни",
+      "route": "#songs",
+      "type": "main tab",
+      "purpose": "Найти посильную песню; рекомендация и список с техникой, аккордами, временем, сложностью.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/03-pesni.png", "landscape": "quiet-studio/screenshots/landscape/03-pesni.png"},
+      "keySelectors": [".search", ".chips .chip", ".pick-card", ".pick-play", ".song-row", ".diff", ".avatar"],
+      "actions": [
+        {"trigger": ".pick-play", "result": "go('song')"},
+        {"trigger": ".song-row (У костра)", "result": "go('song')"},
+        {"trigger": ".song-row (other rows)", "result": "go('lesson') — placeholder"},
+        {"trigger": ".chip", "result": "toggles active class only; no real filtering"},
+        {"trigger": ".avatar", "result": "openSettings()"}
+      ],
+      "data": {"recommended": "Тихий вечер", "songs": ["У костра", "Первый снег", "Дорога домой"]},
+      "landscape": "Left column title, search, wrapped filters and compact recommendation; right column list."
+    },
+    {
+      "id": "lesson",
+      "title": "Тренировка",
+      "route": "#lesson",
+      "type": "focus screen",
+      "purpose": "Минимальный экран отработки перебора p–i–m–a на Am → C.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/04-trenirovka.png", "landscape": "quiet-studio/screenshots/landscape/04-trenirovka.png"},
+      "keySelectors": [".focus-top", ".focus-btn[data-go=home]", ".focus-btn[data-go=result]", ".focus-progress", ".focus-sheet", "#lessonChord", "#lessonChordRu", "#lessonDiagram", "#picking", "#playhead", "#coachTitle", "#coachText", "#tempoDown", "#tempoValue", "#tempoUp", "#playBtn", "#metroBtn"],
+      "actions": [
+        {"trigger": "focus back", "result": "go('home')"},
+        {"trigger": "focus check", "result": "go('result')"},
+        {"trigger": "#playBtn", "result": "toggle startPlayback()/stopPlayback()"},
+        {"trigger": "#tempoUp / #tempoDown", "result": "bpm ±5 in [40,100]"},
+        {"trigger": "#metroBtn", "result": "toggle .on and aria-pressed"},
+        {"trigger": "completion", "result": "auto go('result') after 550 ms when demo reaches end"}
+      ],
+      "hiddenInFocus": ["brand header", "tabbar", "system status", "lesson title heading", "large tutor banner"],
+      "landscape": "One full-width sheet: chord + diagram left, legend + six string lanes right; transport bottom right, feedback bottom left."
+    },
+    {
+      "id": "song",
+      "title": "У костра — песня",
+      "route": "#song",
+      "type": "focus screen",
+      "purpose": "Минимальный режим проигрывания песни: прогрессия, текущий аккорд, перебор, транспорт.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/05-pesnya.png", "landscape": "quiet-studio/screenshots/landscape/05-pesnya.png"},
+      "keySelectors": ["#songRoad .song-chord", ".song-meta", "#songChord", "#songChordRu", "#songDiagram", "#songPicking", "#songPlayhead", "#songFeedback", "#songTempoDown", "#songTempo", "#songTempoUp", "#songPlayBtn", "#songMetroBtn", ".song-screen .focus-btn[data-go=songs]"],
+      "actions": [
+        {"trigger": "back or check", "result": "go('songs')"},
+        {"trigger": "#songPlayBtn", "result": "toggle startSong()/stopSong()"},
+        {"trigger": "#songTempoUp / #songTempoDown", "result": "bpm ±2 in [50,110]"},
+        {"trigger": "#songMetroBtn", "result": "toggle .on and aria-pressed"}
+      ],
+      "data": {"song": "У костра", "artist": "Северный ветер", "progression": ["Am", "C", "G", "Am"], "pattern": ["p", "i", "m", "a", "p", "i", "m", "a"], "defaultBpm": 76},
+      "landscape": "Chord roadmap spans full width, below it chord + diagram left and pattern right, transport bottom right."
+    },
+    {
+      "id": "result",
+      "title": "Итог занятия",
+      "route": "#result",
+      "type": "hidden-tab screen",
+      "purpose": "Результат тренировки: точность, метрики, один совет.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/06-rezultat.png", "landscape": "quiet-studio/screenshots/landscape/06-rezultat.png"},
+      "keySelectors": [".result-screen .round-btn[data-go=home]", ".res-head", ".ring-wrap", ".metrics .metric-row", ".tip", ".result-meta", ".res-actions .btn-main", ".btn-ghost"],
+      "actions": [
+        {"trigger": "× or Продолжить обучение", "result": "go('home')"},
+        {"trigger": "Повторить занятие", "result": "go('lesson')"}
+      ],
+      "sampleData": {"accuracy": "88%", "rhythm": "92%", "soundClarity": "84%", "evenness": "89%", "practice": "8 минут практики · 5 дней подряд"},
+      "landscape": "Left heading/meta/actions; right result card with ring, bars and tutor tip."
+    },
+    {
+      "id": "progress",
+      "title": "Прогресс",
+      "route": "#progress",
+      "type": "main tab",
+      "purpose": "Спокойная статистика практики без морализирующих подписей.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/07-progress.png", "landscape": "quiet-studio/screenshots/landscape/07-progress.png"},
+      "keySelectors": [".prog-head .page-title", ".week-card", ".week-goal", ".bars .bar-col", ".skills-card .skill", ".avatar"],
+      "actions": [{"trigger": ".avatar", "result": "openSettings()"}],
+      "sampleData": {"weekMinutes": 54, "goalMinutes": 60, "delta": "+12%", "days": [6, 0, 9, 12, 0, 8, 19], "skills": {"Перебор": "52%", "Бой": "68%", "Аккорды": "74%", "Чистота звука": "61%"}},
+      "forbiddenCopy": ["Бережный темп", "без штрафов за пропущенные дни", "Возвращайтесь, когда удобно"],
+      "landscape": "Left heading + weekly card; right skills card."
+    },
+    {
+      "id": "tuner",
+      "title": "Настройка гитары",
+      "route": "#tuner",
+      "type": "main tab",
+      "purpose": "Акустический тюнер: большая нота, отклонение, выбор струны.",
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/08-tyuner.png", "landscape": "quiet-studio/screenshots/landscape/08-tyuner.png"},
+      "keySelectors": [".listening-pill", ".note-orb", "#tunerLetter", "#tunerName", "#tunerScale", "#tunerNeedle", "#tunerVerdict", "#tunerVerdictText", "#tunerFreq", ".tune-string[data-index]"],
+      "actions": [
+        {"trigger": ".tune-string", "result": "paintTuner(index) — updates selection, note, frequency, needle, verdict"},
+        {"trigger": ".avatar", "result": "openSettings()"}
+      ],
+      "contentRules": ["Текст статуса: «Слушаю» (не «Микрофон слушает»).", "Показания имитируются."],
+      "landscape": "Left heading/string picker/tip; right horizontal tuner card with orb + gauge."
+    }
+  ],
+  "overlays": [
+    {
+      "id": "settings",
+      "title": "Настройки",
+      "root": "#settingsLayer",
+      "openClass": "open",
+      "ariaHiddenWhenClosed": "true",
+      "trigger": ".avatar on any main tab screen",
+      "closeTriggers": [".settings-close", ".settings-backdrop", "Escape", ".setting-link[data-go=tuner] (navigates to tuner)"],
+      "screenshots": {"portrait": "quiet-studio/screenshots/portrait/09-nastroyki.png", "landscape": "quiet-studio/screenshots/landscape/09-nastroyki.png"},
+      "selectors": [".settings-head", ".settings-profile", ".settings-group", ".settings-list", ".setting-row", ".switch[data-toggle=metro]", ".switch[data-toggle=reminders]", ".setting-link[data-go=tuner]", ".switch[data-toggle=rotate]"],
+      "defaults": {"metro": true, "reminders": false, "autoRotate": true},
+      "portrait": "Bottom sheet over dimmed current main screen.",
+      "landscape": "Right drawer width 330px, dimmed background remains visible left."
+    }
+  ]
+}
