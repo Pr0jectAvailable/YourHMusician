@@ -1,0 +1,42 @@
+name: Предложение
+description: Идея новой возможности или улучшения
+title: "[Идея] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за предложение! Опишите задачу, которую оно решает, и как вы видите результат в приложении.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что хочется улучшить
+      description: Какая ситуация сейчас неудобна или чего не хватает?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Как могла бы выглядеть или работать новая возможность?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы и контекст
+      description: Другие варианты, примеры, наброски или связанные обсуждения.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область приложения
+      options:
+        - Обучение и нулевой урок
+        - Плеер, лента и оценка игры
+        - Микрофон и тюнер
+        - Прогресс и настройки
+        - Интерфейс и доступность
+        - Документация и репозиторий
+        - Другое
+    validations:
+      required: true

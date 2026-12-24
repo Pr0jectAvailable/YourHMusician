@@ -1,0 +1,72 @@
+name: Сообщение об ошибке
+description: Что-то работает не так, как ожидалось
+title: "[Ошибка] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете сделать YourHMusician лучше. Пожалуйста, опишите проблему как можно точнее. Не прикладывайте личные данные и записи голоса.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Опишите фактическое поведение и текст ошибки, если он есть.
+      placeholder: Например, после нажатия «Играть самому» зелёных подсказок нет...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      description: Перечислите шаги по порядку.
+      placeholder: |
+        1. Открыть вкладку ...
+        2. Нажать ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидалось
+      placeholder: Я ожидал(а), что...
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Версия приложения
+      description: Например, 0.13.0. Посмотреть можно в настройках телефона.
+      placeholder: "0.13.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Устройство и версия Android
+      placeholder: Например, Pixel 7, Android 16; или эмулятор Medium_Phone_API_37.0
+    validations:
+      required: true
+  - type: dropdown
+    id: audio-route
+    attributes:
+      label: Как подключён звук
+      description: Особенно важно для проблем с микрофоном, задержкой и оценкой игры.
+      options:
+        - Встроенный динамик и микрофон телефона
+        - Проводные наушники или гарнитура
+        - Bluetooth-наушники или гарнитура
+        - Эмулятор Android
+        - Не знаю / вопрос не про звук
+  - type: input
+    id: latency
+    attributes:
+      label: Задержка звука в настройках
+      description: Значение из «Настройки → Задержка звука».
+      placeholder: "0 мс"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Дополнительно
+      description: Модель гитары, частота воспроизведения проблемы, скриншоты или видео без личных данных.
